@@ -337,7 +337,7 @@ INNER JOIN
     jornalista j ON u.id_usuario = j.fk_usuario
 ORDER BY j.registro_profissional ASC;
 
---questão 4
+-- questão 4
 SELECT 
   n.titulo,
   c.nome_categoria,
@@ -354,11 +354,11 @@ INNER JOIN
 WHERE c.nome_categoria = 'Tecnologia' 
 ORDER BY n.titulo DESC;
 
+-- questão 4
 SELECT 
   n.titulo,
   c.nome_categoria,
-  j.id_jornalista,
-  u.nome
+  u.nome AS jornalista
 FROM 
   noticia n
 INNER JOIN
@@ -369,5 +369,15 @@ INNER JOIN
     usuario u ON u.id_usuario = j.fk_usuario
 WHERE c.nome_categoria = 'Tecnologia' 
 ORDER BY n.titulo ASC;
+
+-- questão 2
+SELECT 
+  c.nome_categoria,
+  c.slug
+FROM 
+  categoria c
+ORDER BY nome_categoria ASC 
+LIMIT 4;
+
 
 
