@@ -326,41 +326,24 @@ SELECT * FROM comentario;
 -- 10. Testar tabela noticia_tag
 SELECT * FROM noticia_tag;
 
---Questão 3
+-- questão 3
 SELECT 
-  u.nome,
-  j.registro_profissional,
-  j.especialidade
+    u.nome,
+    j.registro_profissional,
+    j.especialidade
 FROM 
-  usuario u
+    usuario u
 INNER JOIN 
     jornalista j ON u.id_usuario = j.fk_usuario
-ORDER BY j.registro_profissional ASC;
+ORDER BY j.registro_profissional DESC;
 
 -- questão 4
 SELECT 
-  n.titulo,
-  c.nome_categoria,
-  j.jornalista,
-  u.usuario
+    n.titulo,
+    c.nome_categoria,
+    u.nome AS jornalista
 FROM 
-  noticia n
-INNER JOIN
-    categoria c ON c.id_categoria = n.fk_categoria
-INNER JOIN 
-    jornalista j ON j.id_jornalista = n.fk_jornalista
-INNER JOIN
-    usuario u ON u.id_usuario = j.fk_usuario
-WHERE c.nome_categoria = 'Tecnologia' 
-ORDER BY n.titulo DESC;
-
--- questão 4
-SELECT 
-  n.titulo,
-  c.nome_categoria,
-  u.nome AS jornalista
-FROM 
-  noticia n
+    noticia n
 INNER JOIN
     categoria c ON c.id_categoria = n.fk_categoria
 INNER JOIN 
@@ -372,10 +355,10 @@ ORDER BY n.titulo ASC;
 
 -- questão 2
 SELECT 
-  c.nome_categoria,
-  c.slug
+    c.nome_categoria,
+    c.slug
 FROM 
-  categoria c
+    categoria c
 ORDER BY nome_categoria ASC 
 LIMIT 4;
 
