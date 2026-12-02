@@ -352,5 +352,22 @@ INNER JOIN
 INNER JOIN
     usuario u ON u.id_usuario = j.fk_usuario
 WHERE c.nome_categoria = 'Tecnologia' 
+ORDER BY n.titulo DESC;
+
+SELECT 
+  n.titulo,
+  c.nome_categoria,
+  j.id_jornalista,
+  u.nome
+FROM 
+  noticia n
+INNER JOIN
+    categoria c ON c.id_categoria = n.fk_categoria
+INNER JOIN 
+    jornalista j ON j.id_jornalista = n.fk_jornalista
+INNER JOIN
+    usuario u ON u.id_usuario = j.fk_usuario
+WHERE c.nome_categoria = 'Tecnologia' 
 ORDER BY n.titulo ASC;
+
 
